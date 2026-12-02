@@ -20,6 +20,9 @@ const API = `${SITE}/wp-json/wp/v2/posts?per_page=100&_embed=wp:featuredmedia,wp
 const SRC = '.source/blog';
 const IMG_OUT = 'assets/img/blog';
 const WA = '5517981437359';
+// Caminhos relativos: as páginas geradas ficam a um nível da raiz (/blog/, /<slug>/),
+// assim o site funciona tanto em luanaourique.com.br quanto em pedroesquerdo.github.io/luanaourique/.
+const UP = '../';
 mkdirSync(`${SRC}/img`, { recursive: true });
 mkdirSync(IMG_OUT, { recursive: true });
 
@@ -62,7 +65,7 @@ function cleanContent(html) {
       i: 'em',
       a: (tag, attribs) => {
         let href = attribs.href || '';
-        if (href.startsWith(SITE)) href = href.slice(SITE.length) || '/';
+        if (href.startsWith(SITE)) href = UP + href.slice(SITE.length).replace(/^\//, '');
         return { tagName: 'a', attribs: href.startsWith('http') ? { href, target: '_blank', rel: 'noopener' } : { href } };
       },
     },
@@ -101,7 +104,7 @@ for (const p of raw) {
     const local = await download(url, `${SRC}/img/${p.slug}-conteudo-${++n}.${ext}`);
     const out = `${IMG_OUT}/${p.slug}-conteudo-${n}.webp`;
     if (!existsSync(out)) await sharp(local).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 78 }).toFile(out);
-    content = content.replace(m[0], `<img loading="lazy" src="/${out}"`);
+    content = content.replace(m[0], `<img loading="lazy" src="${UP}${out}"`);
   }
 
   let cover = null;
@@ -116,7 +119,7 @@ for (const p of raw) {
     if (!existsSync(big)) await sharp(local).resize({ width: 960, withoutEnlargement: true }).webp({ quality: 78 }).toFile(big);
     if (!existsSync(og)) await sharp(local).resize(1200, 630, { fit: 'cover' }).jpeg({ quality: 72, mozjpeg: true }).toFile(og);
     const bigMeta = await sharp(big).metadata();
-    cover = { card: `/${card}`, big: `/${big}`, og: `${SITE}/${og}`, w: bigMeta.width, h: bigMeta.height, alt: decode(media.alt_text || '') || '' };
+    cover = { card, big: `${UP}${big}`, og: `${SITE}/${og}`, w: bigMeta.width, h: bigMeta.height, alt: decode(media.alt_text || '') || '' };
     void meta;
   }
 
@@ -140,12 +143,12 @@ const between = (s, start, endMarker) => {
 };
 const absolutize = (s) => s
   // Só links (<a>): os ícones usam <use href="#i-..."> e precisam continuar locais
-  .replace(/(<a\b[^>]*?\shref=)"#inicio"/g, '$1"/"')
-  .replace(/(<a\b[^>]*?\shref=)"#([a-z-]+)"/g, '$1"/#$2"')
-  .replace(/(src|href)="(assets\/|politica-de-privacidade\.html|blog\/)/g, '$1="/$2');
+  .replace(/(<a\b[^>]*?\shref=)"#inicio"/g, `$1"${UP}"`)
+  .replace(/(<a\b[^>]*?\shref=)"#([a-z-]+)"/g, `$1"${UP}#$2"`)
+  .replace(/(src|href)="(assets\/|politica-de-privacidade\.html|blog\/)/g, `$1="${UP}$2`);
 const sprite = between(home, '<svg width="0" height="0"', '</svg>');
 const header = absolutize(between(home, '<header class="site-header"', '</header>'))
-  .replace('<a href="/blog/">Blog</a>', '<a href="/blog/" aria-current="page">Blog</a>');
+  .replace(`<a href="${UP}blog/">Blog</a>`, `<a href="${UP}blog/" aria-current="page">Blog</a>`);
 const footer = absolutize(between(home, '<footer class="site-footer">', '</footer>'));
 const waFloat = (msg) => between(home, '<a class="wa-float"', '</a>').replace(/data-wa="[^"]*"/, `data-wa="${esc(msg)}"`);
 
@@ -159,8 +162,8 @@ const page = ({ title, description, canonical, image, ogType = 'website', jsonld
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonical}">
   <meta name="theme-color" content="#FAF7F3">
-  <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="icon" href="${UP}favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="${UP}apple-touch-icon.png">
   <meta property="og:type" content="${ogType}">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Luana Ourique — Estética &amp; Saúde">
@@ -169,9 +172,9 @@ const page = ({ title, description, canonical, image, ogType = 'website', jsonld
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${image}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="preload" href="${UP}assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${UP}assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${UP}assets/site.css">
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
 </head>
 <body>
@@ -187,13 +190,13 @@ ${body}
 
   ${waFloat(waMsg)}
 
-  <script src="/assets/site.js" defer></script>
+  <script src="${UP}assets/site.js" defer></script>
 </body>
 </html>
 `;
 
-const card = (p, headingTag = 'h3') => `<a class="post" href="/${p.slug}/" data-cat="${p.topic.key}">
-            ${p.cover ? `<img src="${p.cover.card}" alt="" width="480" height="384" loading="lazy">` : ''}
+const card = (p, headingTag = 'h3', up = UP) => `<a class="post" href="${up}${p.slug}/" data-cat="${p.topic.key}">
+            ${p.cover ? `<img src="${up}${p.cover.card}" alt="" width="480" height="384" loading="lazy">` : ''}
             <span class="post-meta">${p.topic.label} · ${fmtDate(p.date)}</span>
             <${headingTag}>${esc(p.title)}</${headingTag}>
           </a>`;
@@ -213,7 +216,7 @@ for (const p of posts) {
   const body = `  <main id="conteudo">
     <article class="article">
       <div class="wrap article-head">
-        <p class="breadcrumb"><a href="/blog/">Blog</a> <span aria-hidden="true">/</span> ${p.topic.label}</p>
+        <p class="breadcrumb"><a href="${UP}blog/">Blog</a> <span aria-hidden="true">/</span> ${p.topic.label}</p>
         <h1>${esc(p.title)}</h1>
         <p class="article-meta">Por Luana Ourique · <time datetime="${p.date.slice(0, 10)}">${fmtDate(p.date)}</time> · ${p.minutes} min de leitura</p>
       </div>
@@ -223,7 +226,7 @@ for (const p of posts) {
 ${p.content}
         </div>
         <aside class="author-box">
-          <img src="/assets/img/luana-retrato-480.webp" alt="" width="96" height="96" loading="lazy">
+          <img src="${UP}assets/img/luana-retrato-480.webp" alt="" width="96" height="96" loading="lazy">
           <div>
             <p><strong>Luana Ourique</strong> é esteticista e cosmetóloga formada pela UNIRP e atende com hora marcada em Olímpia (SP).</p>
             <a class="button" data-wa="${esc(`Oi, Luana! Li o texto "${p.title}" no blog e queria agendar uma avaliação.`)}" href="https://wa.me/${WA}" target="_blank" rel="noopener">
@@ -305,7 +308,7 @@ const end = '<!-- blog:fim -->';
 const i = home.indexOf(start);
 const j = home.indexOf(end);
 if (i < 0 || j < 0) throw new Error('Marcadores <!-- blog:inicio --> / <!-- blog:fim --> não encontrados no index.html');
-const homeCards = posts.slice(0, 4).map((p) => card(p).replace(/="\/assets\//g, '="assets/').replace(/href="\//, 'href="')).join('\n          ');
+const homeCards = posts.slice(0, 4).map((p) => card(p, 'h3', '')).join('\n          ');
 writeFileSync('index.html', home.slice(0, i + start.length) + '\n          ' + homeCards + '\n          ' + home.slice(j));
 
 // ---------- Sitemap ----------
