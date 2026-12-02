@@ -41,6 +41,11 @@
       gallery.querySelectorAll('figure').forEach((fig) => { fig.hidden = cat !== 'todos' && fig.dataset.cat !== cat; });
       gallery.scrollTo({ left: 0 });
     }));
+    // Links das queixas que abrem o antes e depois já filtrado
+    document.querySelectorAll('[data-go-filter]').forEach((link) => link.addEventListener('click', () => {
+      const chip = document.querySelector(`[data-filter="${link.dataset.goFilter}"]`);
+      if (chip) chip.click();
+    }));
     document.querySelectorAll('[data-scroll]').forEach((btn) => btn.addEventListener('click', () => {
       const fig = gallery.querySelector('figure:not([hidden])');
       const step = fig ? fig.getBoundingClientRect().width + 16 : 280;

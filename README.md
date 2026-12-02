@@ -51,7 +51,8 @@ Não edite os arquivos dos posts à mão: eles são sobrescritos. Para um post n
 ## Pendências antes de publicar
 
 - [ ] **Autorização de imagem**: confirmar o consentimento das clientes que aparecem nos antes e depois e dos autores dos depoimentos do Google.
-- [ ] **Conteúdo**: os textos estão em primeira pessoa, na voz da Luana. Ela precisa ler e ajustar com o jeito dela de falar, além de validar a lista de tratamentos, as respostas do FAQ e a consultoria de skincare.
+- [ ] **Conteúdo**: os textos estão em primeira pessoa, na voz da Luana. Ela precisa ler e ajustar com o jeito dela de falar, além de validar a lista de tratamentos, as respostas do FAQ e a consultoria de skincare. Atenção especial ao "reequilíbrio da pele" no topo e ao bloco "O que te incomoda?": os textos descrevem como ela trata cada queixa e foram deduzidos dos tratamentos que ela oferece.
+- [ ] **Dados para a faixa de provas e informações práticas** (ver `docs/analise-concorrentes.md`): nota e número de avaliações no Google, ano de início, horários, duração e valor da avaliação, formas de pagamento.
 - [ ] **Paleta**: o logotipo oficial usa um marrom-avermelhado (~`#6B3028`), e a parede do espaço usa terracota. A paleta da identidade é preliminar; confirmar com o manual da marca.
 - [ ] **Logo**: hoje é usado o `logo-rosinha.png` do site atual. Pedir o arquivo original em SVG e as versões para fundo escuro.
 - [ ] **Blog**: os 38 posts foram migrados sem alterar o texto. Só os intertítulos que estavam como parágrafo viraram títulos de verdade. Os temas (Pele, Corpo, Cabelo, Bem-estar) foram definidos pelo script, porque as categorias do WordPress eram inconsistentes; vale a Luana revisar.
