@@ -6,13 +6,15 @@ As referências de mercado e os padrões aplicados estão em [`docs/referencias.
 
 ## Estrutura
 
-- `index.html`: página única com hero, especialidades, metodologia, consultoria de skincare, resultados, sobre, espaço, depoimentos, FAQ, blog e contato. Inclui metadados SEO, Open Graph e schema.org (`BeautySalon`).
+- `index.html`: página única com apresentação, tratamentos, primeira consulta, antes e depois, sobre, espaço, depoimentos, perguntas frequentes, blog e contato. Inclui metadados SEO, Open Graph e schema.org (`BeautySalon`).
+- `blog/index.html` e uma pasta por post (`/<slug>/index.html`): o blog migrado do WordPress, com 38 posts. Os posts ficam na raiz para manter as mesmas URLs do site antigo (`/efeito-glow/`, `/pele-seca/` etc.), sem perder o SEO e sem precisar de redirecionamento.
 - `politica-de-privacidade.html` e `404.html`.
 - `assets/site.css`: design tokens da identidade (cores, tipografia, espaçamentos) e layout responsivo.
-- `assets/site.js`: menu mobile, links de WhatsApp com mensagem por contexto, galeria com filtro, barra de agendamento fixa no celular e animações discretas (respeitam `prefers-reduced-motion`).
+- `assets/site.js`: menu mobile, links de WhatsApp com mensagem por contexto, galeria com filtro, barra de agendamento fixa no celular.
 - `assets/fonts/`: Cormorant Garamond e Montserrat em WOFF2 local, sem Google Fonts.
 - `assets/img/` e `assets/video/`: mídias do site atual otimizadas (imagens de 16 MB para 0,7 MB e vídeos de 56 MB para 12 MB).
 - `scripts/optimize-media.mjs`: gera as mídias a partir dos originais em `.source/`, que não é versionado.
+- `scripts/build-blog.mjs`: importa os posts da API do WordPress, limpa o HTML, converte as capas para WebP e gera as páginas do blog, os 4 posts mais recentes da home e o `sitemap.xml`. O cabeçalho e o rodapé dos posts são copiados do `index.html`.
 - `robots.txt` e `sitemap.xml`.
 
 ## Desenvolvimento
@@ -30,12 +32,28 @@ npm install
 npm run media
 ```
 
+## Blog
+
+Para gerar o blog de novo depois de mudar o cabeçalho ou o rodapé do `index.html`:
+
+```powershell
+npm run blog
+```
+
+Para buscar posts novos no WordPress (enquanto ele estiver no ar):
+
+```powershell
+npm run blog -- --fetch
+```
+
+Não edite os arquivos dos posts à mão: eles são sobrescritos. Para um post novo depois que o WordPress sair do ar, o caminho mais simples é transformar o `.source/blog/posts.json` em arquivos Markdown versionados.
+
 ## Pendências antes de publicar
 
 - [ ] **Autorização de imagem**: confirmar o consentimento das clientes que aparecem nos antes e depois e dos autores dos depoimentos do Google.
-- [ ] **Conteúdo**: validar com a Luana os anos de experiência ("+5 anos"), a lista de tratamentos, as respostas do FAQ e a seção de consultoria de skincare.
+- [ ] **Conteúdo**: os textos estão em primeira pessoa, na voz da Luana. Ela precisa ler e ajustar com o jeito dela de falar, além de validar a lista de tratamentos, as respostas do FAQ e a consultoria de skincare.
 - [ ] **Paleta**: o logotipo oficial usa um marrom-avermelhado (~`#6B3028`), e a parede do espaço usa terracota. A paleta da identidade é preliminar; confirmar com o manual da marca.
 - [ ] **Logo**: hoje é usado o `logo-rosinha.png` do site atual. Pedir o arquivo original em SVG e as versões para fundo escuro.
-- [ ] **Blog**: os cards apontam para os posts do WordPress atual (`/efeito-glow/` etc.). Antes de trocar o domínio, decidir entre migrar os posts ou manter o WordPress em um subdomínio (ex.: `blog.luanaourique.com.br`) com redirecionamentos 301.
-- [ ] **Publicação**: escolher a hospedagem (GitHub Pages, como nos outros projetos, com `CNAME`) e configurar redirecionamentos das URLs antigas (`/politicas-de-privacidade/`, posts).
+- [ ] **Blog**: os 38 posts foram migrados sem alterar o texto. Só os intertítulos que estavam como parágrafo viraram títulos de verdade. Os temas (Pele, Corpo, Cabelo, Bem-estar) foram definidos pelo script, porque as categorias do WordPress eram inconsistentes; vale a Luana revisar.
+- [ ] **Publicação**: escolher a hospedagem (GitHub Pages, como nos outros projetos, com `CNAME`) e criar um redirecionamento de `/politicas-de-privacidade/` para a nova página. As URLs dos posts e do `/blog/` foram mantidas.
 - [ ] **Google**: atualizar o site no Perfil da Empresa e enviar o `sitemap.xml` ao Search Console.

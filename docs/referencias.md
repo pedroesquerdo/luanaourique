@@ -27,12 +27,19 @@ Prêmios e números de avaliações abaixo são o que as listas afirmam. Não fo
 ## Padrões aplicados no novo site
 
 1. **Paleta quente e neutra e serifa elegante**, com muito espaço em branco (Cormorant Garamond + Montserrat, conforme a identidade).
-2. **Hero com retrato real, frase curta e CTA acima da dobra**: "Cuidado que respeita a sua pele" + "Agendar avaliação".
+2. **Hero com retrato real, apresentação direta e CTA acima da dobra**: "Estética facial e capilar em Olímpia", "Oi, eu sou a Luana…" e "Agendar avaliação".
 3. **Um único CTA repetido** no cabeçalho, no hero, nas seções e no fim da página, com mensagem de WhatsApp diferente por contexto e barra fixa no celular.
 4. **Serviços agrupados por intenção** (pele e capilar em destaque; corpo e tecnologias como complemento), com uma linha por tratamento.
-5. **Metodologia em etapas** (avaliação → plano → tratamento → acompanhamento), que reforça "sem protocolo pronto".
+5. **Primeira consulta explicada em texto corrido**, na voz da Luana, em vez de uma lista de etapas numeradas.
 6. **Antes e depois em galeria com filtro**, acompanhado de aviso de que os resultados variam.
-7. **"Sobre" com formação e vídeo de boas-vindas** (vídeo real do site atual).
+7. **"Sobre mim" em primeira pessoa, com o vídeo de boas-vindas** (vídeo real do site atual).
 8. **Tour do espaço em vídeo e fotos reais**, extraídas dos vídeos da própria clínica.
 9. **Depoimentos reais do Google**, sem os de familiares, com link para as avaliações.
 10. **FAQ e conteúdo educativo** (blog) para gerar confiança e SEO local.
+
+## Tom: menos cara de template
+
+- Texto em primeira pessoa (a Luana falando), com frases simples e informação concreta (o que trata, onde fica, como agendar).
+- Sem rótulo em caixa-alta acima de cada título, sem palavra em itálico em todo título e sem bordões do tipo "Sem X. Com Y.".
+- Visual sem enfeites genéricos: foto retangular em vez de arco com contorno, sem card flutuante, sem numeração "01 ·", sem faixa de números e sem animação de surgir ao rolar.
+- Depoimentos reproduzidos com as palavras das clientes, sem estrelas decorativas.

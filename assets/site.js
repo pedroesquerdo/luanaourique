@@ -31,22 +31,6 @@
     });
   }
 
-  // Barra de agendamento fixa (mobile): aparece depois do hero e some no CTA final/rodapé
-  const mobileCta = document.querySelector('.mobile-cta');
-  const hero = document.querySelector('.hero');
-  const endZone = document.querySelector('.final-cta');
-  if (mobileCta && hero && 'IntersectionObserver' in window) {
-    let pastHero = false;
-    let atEnd = false;
-    const update = () => {
-      const visible = pastHero && !atEnd;
-      mobileCta.classList.toggle('is-visible', visible);
-      mobileCta.inert = !visible;
-    };
-    new IntersectionObserver(([entry]) => { pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0; update(); }).observe(hero);
-    if (endZone) new IntersectionObserver(([entry]) => { atEnd = entry.isIntersecting || entry.boundingClientRect.top < 0; update(); }).observe(endZone);
-  }
-
   // Galeria de resultados: filtros e setas
   const gallery = document.getElementById('galeria');
   if (gallery) {
@@ -64,20 +48,15 @@
     }));
   }
 
+  // Blog: filtro por tema
+  const postFilters = document.querySelectorAll('[data-post-filter]');
+  postFilters.forEach((chip) => chip.addEventListener('click', () => {
+    const cat = chip.dataset.postFilter;
+    postFilters.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    document.querySelectorAll('#lista-posts .post').forEach((p) => { p.hidden = cat !== 'todos' && p.dataset.cat !== cat; });
+  }));
+
   // Só um vídeo tocando por vez
   const videos = document.querySelectorAll('video');
   videos.forEach((v) => v.addEventListener('play', () => videos.forEach((o) => { if (o !== v) o.pause(); })));
-
-  // Revelação suave ao rolar (desativada com prefers-reduced-motion via CSS)
-  const reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add('is-visible'));
-  }
 })();

@@ -9,7 +9,6 @@ const SRC = '.source';
 const IMG = 'assets/img';
 const VID = 'assets/video';
 mkdirSync(`${IMG}/resultados`, { recursive: true });
-mkdirSync(`${IMG}/blog`, { recursive: true });
 mkdirSync(VID, { recursive: true });
 
 const q = { quality: 78, effort: 5 };
@@ -79,17 +78,6 @@ const resultados = {
 };
 for (const [name, file] of Object.entries(resultados)) {
   await webp(`${SRC}/img/${file}`, `${IMG}/resultados/${name}.webp`, 600);
-}
-
-// Blog
-const blog = {
-  'efeito-glow': '2026-11-Pele-iluminada-Luana-Ourique.png',
-  'pernas-inchadas': '2026-11-Pernas-inchadas-Luana-Ourique.png',
-  'avaliacao-estetica': '2026-07-Avaliacao-estetica.png',
-  'pele-seca': '2026-07-Pele-ressecada-Luana-Ourique.png',
-};
-for (const [name, file] of Object.entries(blog)) {
-  await webp(`${SRC}/img/${file}`, `${IMG}/blog/${name}.webp`, 640);
 }
 
 // Imagem de compartilhamento (1200x630)
