@@ -1,0 +1,14 @@
+{
+  "name": "luanaourique-site",
+  "private": true,
+  "description": "Site institucional Luana Ourique — Estética & Saúde (estático).",
+  "scripts": {
+    "media": "node scripts/optimize-media.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "ffmpeg-static": "^5.3.0",
+    "sharp": "^0.35.6"
+  }
+}
