@@ -52,6 +52,8 @@ Não edite os arquivos dos posts à mão: eles são sobrescritos. Para um post n
 
 - [ ] **Autorização de imagem**: confirmar o consentimento das clientes que aparecem nos antes e depois e dos autores dos depoimentos do Google.
 - [ ] **Conteúdo**: os textos estão em primeira pessoa, na voz da Luana. Ela precisa ler e ajustar com o jeito dela de falar, além de validar a lista de tratamentos, as respostas do FAQ e a consultoria de skincare. Atenção especial ao "reequilíbrio da pele" no topo e ao bloco "O que te incomoda?": os textos descrevem como ela trata cada queixa e foram deduzidos dos tratamentos que ela oferece.
+- [ ] **Avaliações**: o resumo "Excelente · 10 avaliações no Google" e as 5 estrelas de cada depoimento vêm do widget do site antigo. Conferir a nota e o número atuais no Google.
+- [ ] **Agendamento online**: o botão "Escolher dia e horário" é uma simulação, com horários ilustrativos. O pedido segue pelo WhatsApp. Antes de publicar, ligar a uma agenda real ou trocar o aviso da janela.
 - [ ] **Dados para a faixa de provas e informações práticas** (ver `docs/analise-concorrentes.md`): nota e número de avaliações no Google, ano de início, horários, duração e valor da avaliação, formas de pagamento.
 - [ ] **Paleta**: o logotipo oficial usa um marrom-avermelhado (~`#6B3028`), e a parede do espaço usa terracota. A paleta da identidade é preliminar; confirmar com o manual da marca.
 - [ ] **Logo**: hoje é usado o `logo-rosinha.png` do site atual. Pedir o arquivo original em SVG e as versões para fundo escuro.

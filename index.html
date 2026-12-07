@@ -73,6 +73,8 @@
     <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </svg>
 
   <header class="site-header" id="topo">
@@ -102,13 +104,15 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <h1>Estética facial e capilar em Olímpia</h1>
-          <p class="lead">Oi, eu sou a Luana. Sou esteticista e cosmetóloga formada pela UNIRP e atendo com hora marcada no meu espaço, no Jardim Santa Elisa.</p>
-          <p class="lead">Meu trabalho é o que eu chamo de <strong>reequilíbrio da pele</strong>: entender por que ela está reagindo, com acne, oleosidade, manchas ou sensibilidade, e tratar a causa junto com você. Também cuido de quem está perdendo cabelo.</p>
+          <p class="lead">Tratamento para acne, oleosidade, manchas e queda de cabelo com foco no <strong>reequilíbrio da pele</strong>: entender por que ela está reagindo e cuidar da causa, não só do sintoma.</p>
+          <p class="hero-sign">Com <strong>Luana Ourique</strong>, esteticista e cosmetóloga formada pela UNIRP. Atendimento com hora marcada no Jardim Santa Elisa.</p>
           <div class="actions">
             <a class="button" data-wa="Oi, Luana! Vim pelo site e queria agendar uma avaliação." href="https://wa.me/5517981437359" target="_blank" rel="noopener">
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação
             </a>
-            <span class="muted small">WhatsApp (17) 98143-7359</span>
+            <button class="button button-secondary" type="button" data-booking-open>
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Escolher dia e horário
+            </button>
           </div>
         </div>
         <div class="hero-visual">
@@ -317,32 +321,45 @@
       <div class="wrap">
         <div class="section-heading">
           <h2>O que as clientes dizem</h2>
-          <p>Trechos de avaliações deixadas no Google. <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Luana%20Ourique%20Est%C3%A9tica%20Ol%C3%ADmpia" target="_blank" rel="noopener">Ver todas</a></p>
         </div>
-        <div class="reviews">
-          <figure class="review">
-            <blockquote>“Já realizei limpeza de pele, peeling, tratamento capilar e depilação a LED, e todos valeram muito a pena. A Luana é sempre atenciosa e explica tudo com profissionalismo.”</blockquote>
-            <figcaption>Uelinton Marciel Muniz</figcaption>
+        <div class="g-summary">
+          <div>
+            <strong class="g-score">Excelente</strong>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <span class="g-count">10 avaliações no Google</span>
+          </div>
+          <a class="button button-secondary" href="https://www.google.com/maps/search/?api=1&amp;query=Luana%20Ourique%20Est%C3%A9tica%20Ol%C3%ADmpia" target="_blank" rel="noopener">Ver todas no Google</a>
+        </div>
+        <div class="g-reviews">
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#7B5E57" aria-hidden="true">U</span><span><strong>Uelinton Marciel Muniz</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>Faço procedimentos com a Luana Ourique há mais de um ano e sempre tenho ótimos resultados. Já realizei limpeza de pele, peeling, tratamento capilar e depilação a LED, e todos valeram muito a pena. A Luana é sempre atenciosa, recebe com carinho e explica tudo com profissionalismo.</blockquote>
           </figure>
-          <figure class="review">
-            <blockquote>“Tratou das minhas acnes e a queda capilar. Nos deixa super à vontade, super atenciosa, educada e mega profissional.”</blockquote>
-            <figcaption>Brenda Stefani de Souza</figcaption>
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#91666A" aria-hidden="true">B</span><span><strong>Brenda Stefani de Souza</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>A Luana é uma pessoa incrível! Tratou das minhas acnes e a queda capilar, sem contar que ela é maravilhosa, nos deixa super à vontade, super atenciosa, educada e mega profissional.</blockquote>
           </figure>
-          <figure class="review">
-            <blockquote>“Pontual nos horários, organização e higiene impecáveis. A clínica é linda e muito aconchegante.”</blockquote>
-            <figcaption>Juliana Mendonça</figcaption>
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#6F7B5E" aria-hidden="true">J</span><span><strong>Juliana Mendonça</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>O trabalho dela é perfeito, adoro estar sob seus cuidados, me sinto renovada. Pontual nos horários, organização e higiene impecáveis. A clínica é linda e muito aconchegante.</blockquote>
           </figure>
-          <figure class="review">
-            <blockquote>“Excelente profissional, muito atenciosa e cuidadosa. Faço tratamentos com ela há mais de 3 anos.”</blockquote>
-            <figcaption>Adenisia Gomes Batista Gonçalves</figcaption>
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#5E6F7B" aria-hidden="true">A</span><span><strong>Adenisia Gomes Batista Gonçalves</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>Excelente profissional, muito atenciosa e cuidadosa. Faço tratamentos com ela há mais de 3 anos.</blockquote>
           </figure>
-          <figure class="review">
-            <blockquote>“Trata de problemas difíceis como acnes e queda de cabelo, como faz massagens relaxantes, com muito profissionalismo e entendimento.”</blockquote>
-            <figcaption>Luiza Pinto</figcaption>
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#8A6A4E" aria-hidden="true">L</span><span><strong>Luiza Pinto</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>Excelente profissional. Trata de problemas difíceis como acnes e queda de cabelo, como faz massagens relaxantes, com muito profissionalismo e entendimento.</blockquote>
           </figure>
-          <figure class="review">
-            <blockquote>“Você sente a vontade dela em fazer e explicar os procedimentos. Passo com ela há anos e super indico.”</blockquote>
-            <figcaption>Taysa Campolino</figcaption>
+          <figure class="g-review">
+            <figcaption class="g-head"><span class="g-avatar" style="background:#7B5E73" aria-hidden="true">T</span><span><strong>Taysa Campolino</strong><span class="g-source">Avaliação no Google</span></span></figcaption>
+            <span class="g-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+            <blockquote>Luana é uma super profissional, atenciosa e dedicada ao trabalho. Você sente a vontade dela em fazer e explicar os procedimentos. Passo com ela há anos e super indico.</blockquote>
           </figure>
         </div>
       </div>
@@ -420,6 +437,7 @@
           <a class="button" data-wa="Oi, Luana! Vim pelo site e queria agendar uma avaliação." href="https://wa.me/5517981437359" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp
           </a>
+          <button class="button button-secondary" type="button" data-booking-open><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Escolher dia e horário</button>
         </div>
       </div>
     </section>
@@ -464,6 +482,43 @@
       </div>
     </div>
   </footer>
+
+  <dialog class="booking" id="agendar" aria-labelledby="booking-title">
+    <form class="booking-form" novalidate>
+      <div class="booking-head">
+        <h2 id="booking-title">Escolha um horário</h2>
+        <button class="booking-close" type="button" data-booking-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fechar</span></button>
+      </div>
+      <p class="booking-note">Prévia do agendamento online: os horários são ilustrativos. A Luana confirma pelo WhatsApp.</p>
+      <div class="booking-body" data-step="form">
+        <fieldset>
+          <legend>O que você quer avaliar?</legend>
+          <div class="booking-options">
+            <label><input type="radio" name="servico" value="avaliação de pele" required><span>Pele</span></label>
+            <label><input type="radio" name="servico" value="avaliação capilar"><span>Cabelo</span></label>
+            <label><input type="radio" name="servico" value="avaliação corporal"><span>Corpo</span></label>
+            <label><input type="radio" name="servico" value="consultoria de skincare"><span>Consultoria de skincare</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dia</legend>
+          <div class="booking-days" data-days></div>
+        </fieldset>
+        <fieldset>
+          <legend>Horário</legend>
+          <div class="booking-slots" data-slots><p class="muted small">Escolha um dia para ver os horários.</p></div>
+        </fieldset>
+        <label class="booking-name">Seu nome<input type="text" name="nome" autocomplete="given-name" required></label>
+        <p class="booking-summary" data-summary aria-live="polite"></p>
+        <button class="button booking-submit" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Confirmar pelo WhatsApp</button>
+      </div>
+      <div class="booking-body booking-done" data-step="done" hidden>
+        <p class="booking-done-title">Pedido enviado para o WhatsApp</p>
+        <p class="muted">É só tocar em enviar na conversa que abriu. A Luana responde confirmando o horário.</p>
+        <button class="button button-secondary" type="button" data-booking-close>Fechar</button>
+      </div>
+    </form>
+  </dialog>
 
   <a class="wa-float" data-wa="Oi, Luana! Vim pelo site e queria agendar uma avaliação." href="https://wa.me/5517981437359" target="_blank" rel="noopener" aria-label="Conversar com a Luana no WhatsApp">
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="wa-float-label">Fale comigo</span>
