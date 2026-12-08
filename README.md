@@ -48,6 +48,12 @@ npm run blog -- --fetch
 
 Não edite os arquivos dos posts à mão: eles são sobrescritos. Para um post novo depois que o WordPress sair do ar, o caminho mais simples é transformar o `.source/blog/posts.json` em arquivos Markdown versionados.
 
+## Páginas de tratamento
+
+Cada tratamento com página própria fica em `content/tratamentos/<nome>.html`. O arquivo começa com um bloco `<!-- meta {...} -->` (slug, título, descrição, imagem, mensagem de WhatsApp) e usa `{{UP}}` nos caminhos. O `npm run blog` gera a página em `/<slug>/`, com o cabeçalho e o rodapé da página inicial, a janela de agendamento, os dados para o Google (`Service`) e a entrada no `sitemap.xml`.
+
+Exemplo pronto: `content/tratamentos/limpeza-de-pele.html` → `/limpeza-de-pele-olimpia/`. O texto saiu dos próprios posts do blog da Luana e precisa da revisão dela.
+
 ## Pendências antes de publicar
 
 - [ ] **Autorização de imagem**: confirmar o consentimento das clientes que aparecem nos antes e depois e dos autores dos depoimentos do Google.

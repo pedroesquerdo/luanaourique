@@ -121,8 +121,17 @@
       stepDone.hidden = false;
     });
 
-    const open = () => { stepForm.hidden = false; stepDone.hidden = true; booking.showModal(); };
-    document.querySelectorAll('[data-booking-open]').forEach((b) => b.addEventListener('click', open));
+    const open = (service) => {
+      stepForm.hidden = false;
+      stepDone.hidden = true;
+      if (service) {
+        const radio = [...form.querySelectorAll('input[name=servico]')].find((r) => r.value === service);
+        if (radio) radio.checked = true;
+        update();
+      }
+      booking.showModal();
+    };
+    document.querySelectorAll('[data-booking-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.bookingService)));
     booking.querySelectorAll('[data-booking-close]').forEach((b) => b.addEventListener('click', () => booking.close()));
     booking.addEventListener('click', (e) => { if (e.target === booking) booking.close(); });
     booking.addEventListener('close', () => { form.reset(); slotsBox.innerHTML = '<p class="muted small">Escolha um dia para ver os horários.</p>'; update(); });

@@ -147,12 +147,15 @@ const absolutize = (s) => s
   .replace(/(<a\b[^>]*?\shref=)"#([a-z-]+)"/g, `$1"${UP}#$2"`)
   .replace(/(src|href)="(assets\/|politica-de-privacidade\.html|blog\/)/g, `$1="${UP}$2`);
 const sprite = between(home, '<svg width="0" height="0"', '</svg>');
-const header = absolutize(between(home, '<header class="site-header"', '</header>'))
+const headerBase = absolutize(between(home, '<header class="site-header"', '</header>'));
+const header = headerBase
   .replace(`<a href="${UP}blog/">Blog</a>`, `<a href="${UP}blog/" aria-current="page">Blog</a>`);
 const footer = absolutize(between(home, '<footer class="site-footer">', '</footer>'));
 const waFloat = (msg) => between(home, '<a class="wa-float"', '</a>').replace(/data-wa="[^"]*"/, `data-wa="${esc(msg)}"`);
+// Janela de agendamento (simulação), usada nas páginas de tratamento
+const bookingDialog = between(home, '<dialog class="booking"', '</dialog>');
 
-const page = ({ title, description, canonical, image, ogType = 'website', jsonld, body, waMsg }) => `<!doctype html>
+const page = ({ title, description, canonical, image, ogType = 'website', jsonld, body, waMsg, hdr = header, extra = '' }) => `<!doctype html>
 <html lang="pt-BR" class="no-js">
 <head>
   <meta charset="utf-8">
@@ -182,11 +185,12 @@ const page = ({ title, description, canonical, image, ogType = 'website', jsonld
 
   ${sprite}
 
-  ${header}
+  ${hdr}
 
 ${body}
 
   ${footer}
+${extra}
 
   ${waFloat(waMsg)}
 
@@ -302,6 +306,43 @@ writeFileSync('blog/index.html', page({
   body: blogBody,
 }));
 
+// ---------- Páginas de tratamento ----------
+// Cada arquivo em content/tratamentos/ começa com <!-- meta {...} --> e usa {{UP}} nos caminhos.
+const treatments = [];
+if (existsSync('content/tratamentos')) {
+  for (const file of readdirSync('content/tratamentos').filter((f) => f.endsWith('.html')).sort()) {
+    const src = readFileSync(`content/tratamentos/${file}`, 'utf8');
+    const m = src.match(/^<!-- meta (\{[\s\S]*?\}) -->\s*/);
+    if (!m) throw new Error(`content/tratamentos/${file}: falta o bloco <!-- meta {...} -->`);
+    const meta = JSON.parse(m[1]);
+    const url = `${SITE}/${meta.slug}/`;
+    const body = src.slice(m[0].length).replaceAll('{{UP}}', UP);
+    const jsonld = {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: meta.name,
+      serviceType: meta.name,
+      description: meta.description,
+      url,
+      areaServed: { '@type': 'City', name: 'Olímpia, SP' },
+      provider: { '@id': `${SITE}/#negocio` },
+    };
+    mkdirSync(meta.slug, { recursive: true });
+    writeFileSync(`${meta.slug}/index.html`, '<!-- gerado por scripts/build-blog.mjs -->\n' + page({
+      title: meta.title,
+      description: meta.description,
+      canonical: url,
+      image: meta.image ? `${SITE}/${meta.image}` : `${SITE}/assets/img/og-image.jpg`,
+      jsonld,
+      waMsg: meta.waMsg,
+      body,
+      hdr: headerBase,
+      extra: `  ${bookingDialog}\n`,
+    }));
+    treatments.push(meta.slug);
+  }
+}
+
 // ---------- Home: 4 posts mais recentes ----------
 const start = '<!-- blog:inicio -->';
 const end = '<!-- blog:fim -->';
@@ -315,6 +356,7 @@ writeFileSync('index.html', home.slice(0, i + start.length) + '\n          ' + h
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
   [`${SITE}/`, today],
+  ...treatments.map((slug) => [`${SITE}/${slug}/`, today]),
   [`${SITE}/blog/`, posts[0].modified.slice(0, 10)],
   ...posts.map((p) => [`${SITE}/${p.slug}/`, p.modified.slice(0, 10)]),
   [`${SITE}/politica-de-privacidade.html`, '2026-12-02'],
@@ -325,4 +367,4 @@ ${urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).jo
 </urlset>
 `);
 
-console.log(`Blog gerado: ${posts.length} posts, temas: ${topics.map(([, l]) => l).join(', ')}.`);
+console.log(`Blog gerado: ${posts.length} posts, temas: ${topics.map(([, l]) => l).join(', ')}. Páginas de tratamento: ${treatments.join(', ') || 'nenhuma'}.`);
