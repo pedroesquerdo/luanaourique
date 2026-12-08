@@ -82,7 +82,7 @@
               <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar limpeza de pele
             </a>
             <button class="button button-secondary" type="button" data-booking-open data-booking-service="avaliação de pele">
-              <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Escolher dia e horário
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Pedir um horário
             </button>
           </div>
         </div>
@@ -201,7 +201,7 @@
           <a class="button" data-wa="Oi, Luana! Vim pela página de limpeza de pele e queria agendar." href="https://wa.me/5517981437359" target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Chamar no WhatsApp
           </a>
-          <button class="button button-secondary" type="button" data-booking-open data-booking-service="avaliação de pele"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Escolher dia e horário</button>
+          <button class="button button-secondary" type="button" data-booking-open data-booking-service="avaliação de pele"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>Pedir um horário</button>
         </div>
       </div>
     </section>
@@ -250,10 +250,10 @@
   <dialog class="booking" id="agendar" aria-labelledby="booking-title">
     <form class="booking-form" novalidate>
       <div class="booking-head">
-        <h2 id="booking-title">Escolha um horário</h2>
+        <h2 id="booking-title">Peça um horário</h2>
         <button class="booking-close" type="button" data-booking-close><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg><span class="visually-hidden">Fechar</span></button>
       </div>
-      <p class="booking-note">Prévia do agendamento online: os horários são ilustrativos. A Luana confirma pelo WhatsApp.</p>
+      <p class="booking-note">Escolha o dia e o período de sua preferência. A Luana responde pelo WhatsApp confirmando o horário.</p>
       <div class="booking-body" data-step="form">
         <fieldset>
           <legend>O que você quer avaliar?</legend>
@@ -269,12 +269,16 @@
           <div class="booking-days" data-days></div>
         </fieldset>
         <fieldset>
-          <legend>Horário</legend>
-          <div class="booking-slots" data-slots><p class="muted small">Escolha um dia para ver os horários.</p></div>
+          <legend>Período</legend>
+          <div class="booking-options">
+            <label><input type="radio" name="periodo" value="de manhã"><span>Manhã</span></label>
+            <label><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label>
+            <label><input type="radio" name="periodo" value="em qualquer horário"><span>Qualquer horário</span></label>
+          </div>
         </fieldset>
         <label class="booking-name">Seu nome<input type="text" name="nome" autocomplete="given-name" required></label>
         <p class="booking-summary" data-summary aria-live="polite"></p>
-        <button class="button booking-submit" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Confirmar pelo WhatsApp</button>
+        <button class="button booking-submit" type="submit" disabled><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Enviar pedido pelo WhatsApp</button>
       </div>
       <div class="booking-body booking-done" data-step="done" hidden>
         <p class="booking-done-title">Pedido enviado para o WhatsApp</p>

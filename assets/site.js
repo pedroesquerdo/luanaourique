@@ -61,13 +61,12 @@
     document.querySelectorAll('#lista-posts .post').forEach((p) => { p.hidden = cat !== 'todos' && p.dataset.cat !== cat; });
   }));
 
-  // Agendamento online — simulação da prévia.
-  // Horários ilustrativos; o pedido segue pelo WhatsApp e a Luana confirma.
+  // Pedido de horário: a cliente escolhe serviço, dia e período; o pedido segue
+  // pelo WhatsApp e a Luana confirma. Não mostra horários ocupados (sem agenda real).
   const booking = document.getElementById('agendar');
   if (booking && typeof booking.showModal === 'function') {
     const form = booking.querySelector('form');
     const daysBox = booking.querySelector('[data-days]');
-    const slotsBox = booking.querySelector('[data-slots]');
     const summary = booking.querySelector('[data-summary]');
     const submit = booking.querySelector('.booking-submit');
     const stepForm = booking.querySelector('[data-step="form"]');
@@ -75,8 +74,6 @@
     const weekdays = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
     const weekdaysLong = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
     const pad = (n) => String(n).padStart(2, '0');
-    // Ocupação fixa por data e horário, para a simulação parecer uma agenda real
-    const busy = (key) => [...key].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 997, 7) % 10 < 3;
 
     const days = [];
     for (let d = new Date(), i = 0; days.length < 10 && i < 20; i++) {
@@ -88,34 +85,25 @@
       return `<label><input type="radio" name="dia" value="${iso}"><span><small>${weekdays[d.getDay()]}</small>${pad(d.getDate())}/${pad(d.getMonth() + 1)}</span></label>`;
     }).join('');
 
-    const renderSlots = (iso) => {
-      const day = new Date(`${iso}T12:00:00`);
-      const hours = day.getDay() === 6 ? ['08:30', '10:00', '11:30'] : ['09:00', '10:30', '14:00', '15:30', '17:00', '18:30'];
-      slotsBox.innerHTML = hours.map((h) => `<label><input type="radio" name="hora" value="${h}"${busy(iso + h) ? ' disabled' : ''}><span>${h}</span></label>`).join('');
-    };
-
     const state = () => {
       const data = new FormData(form);
-      return { servico: data.get('servico'), dia: data.get('dia'), hora: data.get('hora'), nome: (data.get('nome') || '').trim() };
+      return { servico: data.get('servico'), dia: data.get('dia'), periodo: data.get('periodo'), nome: (data.get('nome') || '').trim() };
     };
     const dayLabel = (iso) => { const d = new Date(`${iso}T12:00:00`); return `${weekdaysLong[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth() + 1)}`; };
 
     const update = () => {
       const s = state();
-      summary.textContent = s.servico && s.dia && s.hora ? `${s.servico.charAt(0).toUpperCase() + s.servico.slice(1)} · ${dayLabel(s.dia)} às ${s.hora}` : '';
-      submit.disabled = !(s.servico && s.dia && s.hora && s.nome);
+      summary.textContent = s.servico && s.dia && s.periodo ? `${s.servico.charAt(0).toUpperCase() + s.servico.slice(1)} · ${dayLabel(s.dia)}, ${s.periodo}` : '';
+      submit.disabled = !(s.servico && s.dia && s.periodo && s.nome);
     };
 
-    form.addEventListener('change', (e) => {
-      if (e.target.name === 'dia') renderSlots(e.target.value);
-      update();
-    });
+    form.addEventListener('change', update);
     form.addEventListener('input', update);
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const s = state();
-      if (!(s.servico && s.dia && s.hora && s.nome)) return;
-      const msg = `Oi, Luana! Vim pelo site e queria agendar uma ${s.servico}. Tenho preferência por ${dayLabel(s.dia)} às ${s.hora}. Meu nome é ${s.nome}.`;
+      if (!(s.servico && s.dia && s.periodo && s.nome)) return;
+      const msg = `Oi, Luana! Vim pelo site e queria agendar uma ${s.servico}. Tenho preferência por ${dayLabel(s.dia)}, ${s.periodo}. Meu nome é ${s.nome}.`;
       window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       stepForm.hidden = true;
       stepDone.hidden = false;
@@ -134,7 +122,7 @@
     document.querySelectorAll('[data-booking-open]').forEach((b) => b.addEventListener('click', () => open(b.dataset.bookingService)));
     booking.querySelectorAll('[data-booking-close]').forEach((b) => b.addEventListener('click', () => booking.close()));
     booking.addEventListener('click', (e) => { if (e.target === booking) booking.close(); });
-    booking.addEventListener('close', () => { form.reset(); slotsBox.innerHTML = '<p class="muted small">Escolha um dia para ver os horários.</p>'; update(); });
+    booking.addEventListener('close', () => { form.reset(); update(); });
   } else {
     // Sem suporte a <dialog>: o botão leva direto ao WhatsApp
     document.querySelectorAll('[data-booking-open]').forEach((b) => b.addEventListener('click', () => {
